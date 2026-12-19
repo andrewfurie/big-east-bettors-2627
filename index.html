@@ -36,7 +36,7 @@ img.logo{filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px r
 .lb{display:flex;flex-direction:column;gap:9px}
 .pc{background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
 .pc.top{border-color:var(--gold)}
-.pc[open]{border-color:var(--gold)}
+.pc[open]{border-color:var(--mu)}
 .pc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer}
 .pc summary::-webkit-details-marker{display:none}
 .pc summary:hover{background:var(--hov)}
@@ -107,7 +107,8 @@ select{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius
 .pc,.pk,.tw,.wc,.note{border-color:var(--edge)}
 select{border-color:var(--edge)}
 .pc.top{box-shadow:inset 3px 0 0 var(--gold)}
-.pc[open]{box-shadow:0 0 0 1px var(--gold)}
+.pc[open]{box-shadow:0 0 0 1px var(--mu)}
+.pc.top[open]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .pk h3{border-bottom:1px solid var(--edge)}
 .pk ol{padding:0}
 .pk li{padding:7px 14px;border-bottom:1px solid var(--bd)}
@@ -280,7 +281,7 @@ function renderLB(el, scored, base){
       const st = !b.done ? `<span class="pe">Pending</span>` : b.hit ? `<span class="ok">✓ +5</span>` : `<span class="no">✗ Result: ${b.r==='__none'?'someone else':b.r}</span>`;
       return `<div><em>${b.l}</em>${cell(b.k,b.pick)} &nbsp;${st}</div>`;
     }).join('');
-    return `<details class="pc ${live&&d<=3?'top':''}" data-n="${p.name}" ${open.has(p.name)?'open':''}>
+    return `<details class="pc ${live&&d===1?'top':''}" data-n="${p.name}" ${open.has(p.name)?'open':''}>
       <summary><div class="rk ${rc}">${rk}</div>
         <div class="nm">${p.name}${delta}<small>${p.rank} ranking + ${p.sb} side bets</small></div>
         <div class="bw"><div class="bar"><i style="width:${Math.round(p.total/MAXPTS*100)}%"></i></div><small>${p.total} / ${MAXPTS}</small></div>
