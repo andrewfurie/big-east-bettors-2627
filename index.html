@@ -173,22 +173,22 @@ td:first-child,th:first-child{border-right:1px solid var(--edge)}
 
 <script>
 // ================= DATA =================
-// Big East standings, copied row for row (same order) from bigeast.com/standings.aspx?standings=1134
-const ASOF = "Dec. 18, 2026";
-const STANDINGS = [
- ["Providence","1-0","1.000","1-0","0-0","8-4",".667","7-0","0-1","1-3","W2"],
- ["Seton Hall","0-0",".000","0-0","0-0","11-1",".917","7-0","1-1","3-0","W8"],
- ["St. John's","0-0",".000","0-0","0-0","10-2",".833","8-0","0-1","2-1","L1"],
- ["Creighton","0-0",".000","0-0","0-0","9-3",".750","5-1","0-1","4-1","W2"],
- ["Georgetown","0-0",".000","0-0","0-0","9-3",".750","8-1","1-0","0-2","W1"],
- ["Xavier","0-0",".000","0-0","0-0","9-3",".750","7-1","0-1","2-1","W2"],
- ["DePaul","0-0",".000","0-0","0-0","8-3",".727","6-1","1-1","1-1","L1"],
- ["UConn","0-0",".000","0-0","0-0","8-3",".727","7-0","0-2","1-1","W3"],
- ["Villanova","0-0",".000","0-0","0-0","8-3",".727","5-0","1-2","2-1","W3"],
- ["Marquette","0-0",".000","0-0","0-0","8-4",".667","8-0","0-1","0-3","W4"],
- ["Butler","0-1",".000","0-0","0-1","7-5",".583","7-1","0-3","0-1","W1"]
+// Standings snapshot (same order as bigeast.com/standings.aspx?path=mbball). On a live site, standings.json replaces this automatically.
+let ASOF = "Dec. 23, 2026";
+let STANDINGS = [
+ ["Seton Hall", "1-0", "1.000", "0-0", "1-0", "12-1", ".923", "7-0", "2-1", "3-0", "W9"],
+ ["St. John's", "1-0", "1.000", "1-0", "0-0", "11-2", ".846", "9-0", "0-1", "2-1", "W1"],
+ ["Marquette", "1-0", "1.000", "1-0", "0-0", "9-4", ".692", "9-0", "0-1", "0-3", "W5"],
+ ["Creighton", "1-1", ".500", "1-0", "0-1", "10-4", ".714", "6-1", "0-2", "4-1", "L1"],
+ ["Xavier", "1-1", ".500", "1-0", "0-1", "10-4", ".714", "8-1", "0-2", "2-1", "W1"],
+ ["Villanova", "1-1", ".500", "1-0", "0-1", "9-4", ".692", "6-0", "1-3", "2-1", "W1"],
+ ["Providence", "1-1", ".500", "1-0", "0-1", "8-6", ".571", "7-0", "0-2", "1-4", "L2"],
+ ["DePaul", "0-1", ".000", "0-0", "0-1", "9-4", ".692", "7-1", "1-2", "1-1", "W1"],
+ ["Georgetown", "0-1", ".000", "0-1", "0-0", "9-4", ".692", "8-2", "1-0", "0-2", "L1"],
+ ["UConn", "0-0", ".000", "0-0", "0-0", "8-4", ".667", "7-0", "0-2", "1-2", "L1"],
+ ["Butler", "0-1", ".000", "0-0", "0-1", "7-6", ".538", "7-1", "0-3", "0-2", "L1"]
 ];
-const ACTUAL = STANDINGS.map(r => r[0]);
+let ACTUAL = STANDINGS.map(r => r[0]);
 // Official side-bet results. Fill in as awards are announced ("" = not decided yet).
 const OFFICIAL = { fr:"", sm:"", poy:"", coy:"", win:"", teams:null };
 // Real logos: map a team name to an image path or data: URI, e.g. { "UConn": "logos/uconn.png" }
@@ -212,7 +212,7 @@ const TEAMS = {
 };
 const PLAYERS = [{"n":"Alex Alcalay","p":["UConn","St. John's","Creighton","Villanova","Seton Hall","Xavier","Marquette","Providence","DePaul","Georgetown","Butler"],"s":["Colben Landrew","Ryan Sabol","Braylon Mullins","Dan Hurley","UConn",4]},{"n":"Leo","p":["St. John's","UConn","Creighton","Villanova","Marquette","Seton Hall","Xavier","Providence","DePaul","Butler","Georgetown"],"s":["Colben Landrew","Ryan Sabol","Braylon Mullins","Rick Pitino","St. John's",4]},{"n":"Jake Dillon","p":["UConn","St. John's","Creighton","Villanova","Seton Hall","DePaul","Marquette","Georgetown","Providence","Xavier","Butler"],"s":["Luigi Suigo","Lefteris Liotopoulos","Keyshawn Hall","Shaheen Holloway","UConn",5]},{"n":"Ryan Hardiman","p":["St. John's","Villanova","UConn","Marquette","Creighton","Seton Hall","Providence","Xavier","DePaul","Georgetown","Butler"],"s":["Luigi Suigo","Terry Copeland Jr.","Silas Demary Jr.","Kevin Willard","UConn",5]},{"n":"Jack Ziegler","p":["St. John's","UConn","Seton Hall","Creighton","Villanova","Georgetown","Marquette","DePaul","Providence","Xavier","Butler"],"s":["Colben Landrew","Lefteris Liotopoulos","Keyshawn Hall","Shaheen Holloway","St. John's",5]},{"n":"Patrick Hardiman","p":["St. John's","UConn","Marquette","Creighton","Seton Hall","Villanova","Xavier","Providence","DePaul","Butler","Georgetown"],"s":["Colben Landrew","Lefteris Liotopoulos","Keyshawn Hall","Shaheen Holloway","Villanova",5]},{"n":"Jack Bakey","p":["St. John's","UConn","Creighton","Villanova","Providence","Xavier","Marquette","DePaul","Georgetown","Seton Hall","Butler"],"s":["Luigi Suigo","Ryan Sabol","Silas Demary Jr.","Alan Huss","Villanova",5]},{"n":"Jack McIntyre","p":["UConn","St. John's","Marquette","Creighton","DePaul","Xavier","Seton Hall","Providence","Villanova","Butler","Georgetown"],"s":["Luigi Suigo","Chance Westry","Silas Demary Jr.","Dan Hurley","Marquette",5]},{"n":"Jack She","p":["St. John's","UConn","Seton Hall","Villanova","Xavier","DePaul","Marquette","Creighton","Providence","Georgetown","Butler"],"s":["Luigi Suigo","Lefteris Liotopoulos","Keyshawn Hall","Chris Holtmann","St. John's",5]},{"n":"Nick Rossiter","p":["St. John's","Marquette","UConn","Creighton","DePaul","Villanova","Xavier","Providence","Seton Hall","Georgetown","Butler"],"s":["Luigi Suigo","Lefteris Liotopoulos","Braylon Mullins","Chris Holtmann","St. John's",6]},{"n":"JT Silver","p":["St. John's","UConn","Creighton","Providence","Villanova","Marquette","Seton Hall","Xavier","Georgetown","DePaul","Butler"],"s":["Colben Landrew","Oskar Giltay","Keyshawn Hall","Shaheen Holloway","St. John's",6]},{"n":"Andrew Furie","p":["UConn","St. John's","Creighton","Villanova","Marquette","Seton Hall","Xavier","Providence","DePaul","Georgetown","Butler"],"s":["Luigi Suigo","Jake Fiegen","Silas Demary Jr.","Alan Huss","UConn",6]},{"n":"Tina","p":["UConn","St. John's","Villanova","Marquette","Creighton","Seton Hall","Providence","Xavier","Georgetown","DePaul","Butler"],"s":["Luigi Suigo","Lefteris Liotopoulos","Silas Demary Jr.","Rick Pitino","St. John's",4]},{"n":"Annie Snyder","p":["UConn","St. John's","Marquette","Creighton","Seton Hall","Villanova","Xavier","Providence","DePaul","Georgetown","Butler"],"s":["Colben Landrew","Lefteris Liotopoulos","Keyshawn Hall","Shaheen Holloway","St. John's",6]}];
 const MAXPTS = 121 + BETS.length * 5;
-const HAS = ACTUAL.length === 11;
+let HAS = ACTUAL.length === 11;
 
 // ================= HELPERS =================
 const $ = id => document.getElementById(id);
@@ -311,7 +311,7 @@ function renderStandings(){
   const H = ["Conf","Pct","Conf home","Conf away","Overall","Pct","Home","Away","Neutral","Streak"];
   $('stbl').innerHTML = `<thead><tr><th>#</th><th>School</th>${H.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>` +
     STANDINGS.map((r,i) => `<tr><td>${i+1}</td><td>${tm(r[0])}</td>${r.slice(1).map((v,j)=>`<td class="${j===9?(v[0]==='W'?'w':'l'):''}">${v}</td>`).join('')}</tr>`).join('') + `</tbody>`;
-  $('asof').innerHTML = `Copied from the official <a href="https://www.bigeast.com/standings.aspx?standings=1134" target="_blank" rel="noopener">Big East standings</a> as of ${ASOF}.`;
+  $('asof').innerHTML = `Pulled from the official <a href="https://www.bigeast.com/standings.aspx?path=mbball" target="_blank" rel="noopener">Big East standings</a> as of ${ASOF}.`;
 }
 
 // ================= WHAT IF =================
@@ -367,6 +367,25 @@ document.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
   btn.classList.add('on'); $(btn.dataset.t).classList.add('on');
 });
 renderMain(); renderPicks(); renderStandings(); initWI(); renderWI();
+
+// ================= LIVE STANDINGS =================
+// A scheduled job saves the latest Big East standings to standings.json; reload it here.
+async function loadLive(){
+  try {
+    const r = await fetch("standings.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!Array.isArray(d.rows) || d.rows.length !== 11 || !d.rows.every(x => TEAMS[x[0]] && x.length === 11)) return;
+    if (JSON.stringify(d.rows) === JSON.stringify(STANDINGS)) return;
+    STANDINGS = d.rows; ACTUAL = STANDINGS.map(x => x[0]); HAS = true;
+    const t = new Date(d.updated);
+    if (!isNaN(t)) ASOF = t.toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+    renderMain(); renderStandings(); renderWI();
+  } catch (e) { /* offline or no file: keep the snapshot */ }
+}
+loadLive();
+setInterval(loadLive, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadLive(); });
 </script>
 </body>
 </html>
